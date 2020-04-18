@@ -28,15 +28,15 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
 
 *以下为了简洁对每个 API 说明只列出`参数`和`返回值`两项*
 
-[swap.Swapin](#swap.Swapin)  
-[swap.Swapout](#swap.Swapout)  
-[swap.RecallSwapin](#swap.RecallSwapin)  
-[swap.GetServerInfo](#swap.GetServerInfo)  
-[swap.GetSwapStatistics](#swap.GetSwapStatistics)  
-[swap.GetSwapin](#swap.GetSwapin)  
-[swap.GetSwapout](#swap.GetSwapout)  
-[swap.GetSwapinHistory](#swap.GetSwapinHistory)  
-[swap.GetSwapoutHistory](#swap.GetSwapoutHistory)   
+[swap.Swapin](#swapswapin)  
+[swap.Swapout](#swapswapout)  
+[swap.RecallSwapin](#swaprecallswapin)  
+[swap.GetServerInfo](#swapgetserverinfo)  
+[swap.GetSwapStatistics](#swapgetswapstatistics)  
+[swap.GetSwapin](#swapgetswapin)  
+[swap.GetSwapout](#swapgetswapout)  
+[swap.GetSwapinHistory](#swapgetswapinhistory)  
+[swap.GetSwapoutHistory](#swapgetswapouthistory)   
 
 ### swap.Swapin
 
