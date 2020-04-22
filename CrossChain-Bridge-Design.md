@@ -29,7 +29,8 @@
 通过 dcrm 安全多签方法实现多方共同管理资产和影射资产的换进换出置换操作。
 
 方案图示：
-<img width="836" alt="crossChain-Bridge" src="https://user-images.githubusercontent.com/47049263/79880823-16d4fb80-8423-11ea-93fc-2e0d00a9b050.png">
+
+![Cross-Chain Bridge](https://raw.githubusercontent.com/cross-chain/assets/master/images/CrossChainBridge.png)
 
 ## 服务提供者主要操作
 
