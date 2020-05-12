@@ -157,10 +157,6 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
 
 ## RESTful API Reference
 
-### GET /
-
-查询服务信息
-
 ### GEt /serverinfo
 
 查询服务信息
