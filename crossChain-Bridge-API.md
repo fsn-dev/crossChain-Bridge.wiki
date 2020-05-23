@@ -37,6 +37,7 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
 [swap.GetSwapout](#swapgetswapout)  
 [swap.GetSwapinHistory](#swapgetswapinhistory)  
 [swap.GetSwapoutHistory](#swapgetswapouthistory)   
+[swap.BuildSwapoutTx](#swapbuildswapouttx)  
 
 ### swap.Swapin
 
@@ -135,7 +136,7 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
 
 ##### 参数：
 ```shell
-{"Address":"账户地址", "Offset":offset, "Limit":limit}
+[{"address":"账户地址", "offset":offset, "limit":limit}]
 ```
 ##### 返回值：
 ```text
@@ -148,11 +149,50 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
 
 ##### 参数：
 ```shell
-{"Address":"账户地址", "Offset":offset, "Limit":limit}
+[{"address":"账户地址", "offset":offset, "limit":limit}]
 ```
 ##### 返回值：
 ```text
 成功返回换出置换历史，失败返回错误。
+```
+### swap.BuildSwapoutTx
+
+构建换出置换未签名交易
+
+##### 参数：
+```shell
+[{"from":"账户地址","value":"数额","bind":"绑定地址","gas":"燃油上限", "gasPrice":"燃油费","nonce":"账户nonce"}]
+
+bind 为源链上的接收地址（例如比特币p2pkh地址）
+value, gas, gasPrice, nonce 取值均为十六进制数字符串
+from, value, bind 为必填参数
+```
+##### 返回值：
+```text
+成功返回求签名交易对象，失败返回错误。
+```
+##### 示例：
+```json
+curl -X POST -H "Content-Type":application/json --data '{"jsonrpc":"2.0","method":"swap.BuildSwapoutTx","params":
+[{"from":"0x46CBe22b687d4B72c8913e4784DFE5B20FdC2B0E","value":"0x100","bind":"mmiApsjjnceZ7Cx1UMj344JRU3R8A2SYy6",
+"gas":"0x15f90", "gasPrice":"0x3b9aca00","nonce":"0x10"}],"id":1}' http://localhost:11556/rpc
+
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "nonce": "0x10",
+    "gasPrice": "0x3b9aca00",
+    "gas": "0x15f90",
+    "to": "0x36793680e55bff3795c0dbad6eb0510a2d06ff42",
+    "value": "0x0",
+    "input": "0xad54056d0000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000226d6d694170736a6a6e63655a37437831554d6a3334344a5255335238413253597936000000000000000000000000000000000000000000000000000000000000",
+    "v": "0x0",
+    "r": "0x0",
+    "s": "0x0",
+    "hash": "0xb894913875744cf6b1d9d7ac9dbe0e5d62831a9a6752aad1a2db6f1369c5a8f6"
+  },
+  "id": 1
+}
 ```
 
 ## RESTful API Reference
